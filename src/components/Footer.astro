@@ -1,0 +1,28 @@
+---
+import { notice, links, identity } from '../data/site';
+---
+<footer class="footer night">
+  <div class="wrap footer__grid">
+    <p class="footer__hand" aria-hidden="true">Othmane_SVT</p>
+    <ul class="footer__links">
+      <li><a href={links.instagram} target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href={links.youtube} target="_blank" rel="noopener">YouTube<span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href={links.tiktok} target="_blank" rel="noopener">TikTok<span class="sr-only"> (nouvel onglet)</span></a></li>
+    </ul>
+    <div class="footer__legal">
+      <p>Site non officiel. Les images de {identity.name} proviennent de ses vidéos YouTube officielles et lancent ces vidéos ; aucune photo n’est hébergée ici. Les citations sont tirées de ses comptes publics, avec leur source.</p>
+      <p><a class="footer__mt" href={notice.href} target="_blank" rel="noopener">{notice.footer}<span class="sr-only"> (nouvel onglet)</span></a></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer { padding-block: 3.5rem 2.5rem; border-top: 1px solid rgba(255,255,255,.08); }
+  .footer__grid { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .footer__grid { grid-template-columns: auto 1fr 1.6fr; align-items: start; gap: 3rem; } }
+  .footer__hand { font-family: var(--hand); font-size: 2.6rem; line-height: 1; color: var(--signal); transform: rotate(-3deg); }
+  .footer__links { display: flex; gap: 1.5rem; flex-wrap: wrap; padding-top: .7rem; }
+  .footer__links a { text-decoration: none; border-bottom: 1px solid rgba(238,240,234,.35); padding-bottom: 2px; }
+  .footer__links a:hover { border-color: var(--signal); }
+  .footer__legal { font-size: .82rem; color: var(--on-night-soft); display: grid; gap: .8rem; max-width: 60ch; }
+  .footer__mt { color: var(--on-night); }
+</style>

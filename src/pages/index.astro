@@ -1,0 +1,476 @@
+---
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import Contours from '../components/Contours.astro';
+import { identity, links, voice, posters, videos, strata, offer, instagramPosts } from '../data/site';
+const P = posters;
+---
+<Base description="Othmane SVT — professeur de SVT pour la 2e année bac (SVT et PC) : lives, exercices et corrections, en darija et en français." preloadHero>
+
+  <!-- ============ DOC. 1 — HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <Contours class="hero__contours" rings={11} />
+    <div class="hero__photo">
+      <Poster id={P.hero.id} title={P.hero.title} img={P.hero.img} eager position="100% 18%"
+        play={P.hero.play} meta={P.hero.meta} fallbackTitle="La description — méthodologie de réponse"
+        playPos="right:1rem;bottom:1.1rem" creditPos="right:1rem;top:.8rem;text-align:right" />
+    </div>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="doc hero__doc"><b>Document 1</b><span>Le professeur</span><span class="ar" lang="ar">الوثيقة 1</span></p>
+        <h1 id="hero-title" class="hero__name">
+          <span class="hero__first">Othmane</span>
+          <span class="hero__svt">SVT<span class="hero__lvl">2BAC</span></span>
+        </h1>
+        <p class="hero__annot" aria-hidden="true"><span class="leader"></span><span class="hand">Sciences de la vie et de la Terre</span></p>
+
+        <figure class="quote hero__quote">
+          <blockquote>
+            <p class="quote__ar ar" lang="ar" dir="rtl">{voice.bio.ar}</p>
+            <p class="quote__fr" lang="fr">{voice.bio.fr}</p>
+          </blockquote>
+          <figcaption>{voice.bio.source}</figcaption>
+        </figure>
+
+        <ul class="triad" aria-label="Ce qu’il propose, selon sa bio">
+          {voice.triad.map((t) => <li>{t}</li>)}
+        </ul>
+
+        <div class="hero__cta">
+          <a class="btn" href={links.instagramDm} target="_blank" rel="noopener" data-contact="instagram-dm-hero">Écrire à Othmane <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> sur Instagram (nouvel onglet)</span></a>
+          <a class="btn btn--ghost" href="#programme">Voir le programme</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOC. 2 — OTHMANE ============ -->
+  <section id="othmane" class="section night room" aria-labelledby="t-othmane">
+    <div class="room__glow" aria-hidden="true"></div>
+    <div class="wrap room__grid">
+      <div class="room__media" data-reveal>
+        <Poster id={P.room.id} title={P.room.title} img={P.room.img} position="50% 50%" class="poster--vertical"
+          play={P.room.play} meta={P.room.meta} fallbackTitle="مرحباً بك مع Othmane SVT"
+          playPos="left:.8rem;bottom:.9rem" creditPos="left:.8rem;top:.7rem" />
+        <p class="figcap">Doc. 2 — Sa vidéo de rentrée, dans son studio éclairé en vert.</p>
+      </div>
+      <div class="room__text">
+        <p class="doc" data-reveal><b>Document 2</b><span>Qui est Othmane ?</span></p>
+        <h2 id="t-othmane" class="h2" data-reveal>Le prof qui <em>simplifie</em> les SVT</h2>
+        <p class="lede" data-reveal>
+          Othmane prépare les élèves de deuxième année bac à l’examen national de SVT. Il publie ses cours, ses séries
+          d’exercices et leurs corrections sur YouTube, Instagram et TikTok, et fait cours en direct sur Instagram.
+        </p>
+        <dl class="data" data-reveal>
+          <div><dt>Matière</dt><dd>SVT — sciences de la vie et de la Terre</dd></div>
+          <div><dt>Niveau</dt><dd>2BAC — filières SVT et PC <small>(ses fiches de live : « 2BAC PC / SVT »)</small></dd></div>
+          <div><dt>Format</dt><dd>Lives, exercices, corrections — en ligne</dd></div>
+          <div><dt>Langues</dt><dd>Darija pour expliquer, français pour les termes scientifiques</dd></div>
+          <div><dt>Sur YouTube</dt><dd>Depuis octobre 2023</dd></div>
+        </dl>
+        <figure class="quote quote--night" data-reveal>
+          <blockquote>
+            <p class="quote__ar ar" lang="ar" dir="rtl">{voice.work.ar}</p>
+            <p class="quote__fr" lang="fr">{voice.work.fr}</p>
+          </blockquote>
+          <figcaption>{voice.work.source}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOC. 3 — MÉTHODE ============ -->
+  <section id="methode" class="section methode" aria-labelledby="t-methode">
+    <div class="wrap">
+      <div class="methode__head">
+        <p class="doc" data-reveal><b>Document 3</b><span>La méthode</span><span class="ar" lang="ar">منهجية الإجابة</span></p>
+        <h2 id="t-methode" class="h2" data-reveal>Observer.<br />Décrire.<br /><em>Répondre.</em></h2>
+        <p class="lede" data-reveal>
+          Les trois mots de sa « méthodologie de réponse », tels qu’il les écrit sur la vignette de sa vidéo <cite>La description</cite>. Il les applique au stylet, sur ses propres fiches vertes et blanches.
+        </p>
+      </div>
+
+      <ol class="steps">
+        <li data-reveal><span class="steps__n">i.</span><b>Observer</b><span>le document, avant d’écrire.</span></li>
+        <li data-reveal><span class="steps__n">ii.</span><b>Décrire</b><span>ce qu’il montre, avec les mots du cours.</span></li>
+        <li data-reveal><span class="steps__n">iii.</span><b>Répondre</b><span>à la question posée — rien de plus.</span></li>
+      </ol>
+      <p class="steps__note">Formulations des étapes : résumé de ce concept, d’après ses vidéos.</p>
+
+      <div class="methode__tablet">
+        <div class="methode__poster" data-reveal>
+          <Poster id={P.tablet.id} title={P.tablet.title} img={P.tablet.img} position="50% 40%" class="poster--vertical"
+            play="La façon la plus simple de comprendre un cours" meta="Short" fallbackTitle="أسهل طريقة تفهم بها الدرس"
+            playPos="left:.8rem;bottom:.9rem" creditPos="left:.8rem;top:.7rem" />
+        </div>
+        <div class="grid3" data-reveal>
+          <p class="hand grid3__title">Sa grille : tu sais où tu en es.</p>
+          <p class="grid3__ar ar" lang="ar" dir="rtl">تعرف فين غادي</p>
+          <ul class="grid3__list">
+            <li><i class="m m--ok" aria-hidden="true"></i>Compris</li>
+            <li><i class="m m--mid" aria-hidden="true"></i>À revoir</li>
+            <li><i class="m m--no" aria-hidden="true"></i>Pas encore travaillé</li>
+          </ul>
+          <p class="grid3__src">Sa fiche, dans le Short « <span class="ar" lang="ar">أسهل طريقة تفهم بها الدرس ديال SVT</span> ».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOC. 4 — PROGRAMME (strata) ============ -->
+  <section id="programme" class="programme" aria-labelledby="t-programme">
+    <div class="wrap programme__head section--top">
+      <p class="doc" data-reveal><b>Document 4</b><span>Le programme de 2BAC, couche par couche</span></p>
+      <h2 id="t-programme" class="h2" data-reveal>Ce qu’il a <em>déjà</em> expliqué</h2>
+      <p class="lede" data-reveal>Chaque couche est une leçon sur laquelle il a publié des cours, des séries ou des corrections. Les titres sont les siens.</p>
+    </div>
+    <ol class="strata">
+      {strata.map((s, i) => (
+        <li class={`stratum stratum--${i + 1}`} data-reveal>
+          <svg class="stratum__edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={`M0,${22 + (i % 3) * 4} C240,${8 + (i % 2) * 14} 480,${34 - (i % 3) * 6} 760,${18 + (i % 2) * 8} S1180,${6 + (i % 3) * 5} 1440,${20 + (i % 2) * 6} L1440,40 L0,40Z`} /></svg>
+          <div class="wrap stratum__in">
+            <p class="stratum__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="stratum__t">{s.fr}{s.ar && <span class="ar" lang="ar" dir="rtl">{s.ar}</span>}</h3>
+            <ul class="stratum__items">{s.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+      <li class="stratum stratum--bed" data-reveal>
+        <svg class="stratum__edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C260,10 520,36 800,20 S1200,8 1440,24 L1440,40 L0,40Z" /></svg>
+        <div class="wrap stratum__in">
+          <p class="stratum__n" aria-hidden="true">↓</p>
+          <h3 class="stratum__t">L’examen national</h3>
+          <figure class="quote quote--night stratum__quote">
+            <blockquote>
+              <p class="quote__ar ar" lang="ar" dir="rtl">{voice.national.ar}</p>
+              <p class="quote__fr" lang="fr">{voice.national.fr}</p>
+            </blockquote>
+            <figcaption>{voice.national.source}</figcaption>
+          </figure>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ DOC. 5 — VIDÉOS ============ -->
+  <section id="videos" class="section night videos" aria-labelledby="t-videos">
+    <div class="wrap">
+      <div class="videos__head">
+        <p class="doc" data-reveal><b>Document 5</b><span>En vidéo</span></p>
+        <h2 id="t-videos" class="h2" data-reveal>Le cours, <em>en entier</em></h2>
+        <p class="lede" data-reveal>Des corrections complètes, jusqu’à 1 h 44 pour un seul résumé. Une sélection de ses vidéos officielles — elles se lancent uniquement si vous cliquez.</p>
+      </div>
+      <div class="vgrid">
+        {videos.map((v, i) => (
+          <article class:list={['vcard', `vcard--${i + 1}`, v.vertical && 'vcard--vertical']} data-reveal>
+            <Poster id={v.id} title={v.title} img={v.img} class={v.vertical ? 'poster--vertical' : 'poster--wide'}
+              position={v.vertical ? '50% 40%' : '50% 50%'} play="Lire" meta={v.meta} fallbackTitle={v.short}
+              playPos="left:.8rem;bottom:.8rem" creditPos="right:.7rem;top:.6rem;text-align:right" />
+            <h3 class="vcard__t">{v.short}</h3>
+            {v.ar && <p class="vcard__ar ar" lang="ar" dir="rtl">{v.ar}</p>}
+          </article>
+        ))}
+      </div>
+
+      <div class="ig">
+        <h3 class="ig__t" data-reveal><span class="hand">Sur Instagram</span> — ses publications officielles</h3>
+        <ul class="ig__list">
+          {instagramPosts.map((p) => (
+            <li class="ig__item" data-ig={p.code} data-label={p.label} data-reveal>
+              <button type="button" class="ig__btn" aria-label={`Afficher la publication Instagram officielle : ${p.label}`}>
+                <span class="ig__cap">{p.caption}</span>
+                <span class="ig__label">{p.label}</span>
+                <span class="ig__go">Afficher la publication <span aria-hidden="true">↗</span></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="ig__note">La publication est chargée depuis Instagram seulement après votre clic.</p>
+      </div>
+
+      <div class="videos__more" data-reveal>
+        <a class="btn btn--ghost" href={links.youtube} target="_blank" rel="noopener" data-contact="youtube-videos">Toutes ses vidéos sur YouTube <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+        <a class="btn btn--ghost" href={links.instagram} target="_blank" rel="noopener">Ses lives sur Instagram <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOC. 6 — S'INSCRIRE ============ -->
+  <section id="inscription" class="section inscription" aria-labelledby="t-inscription">
+    <Contours class="inscription__contours" rings={8} />
+    <div class="wrap insc__grid">
+      <div class="insc__text">
+        <p class="doc" data-reveal><b>Document 6</b><span>S’inscrire</span><span class="ar" lang="ar">التسجيل</span></p>
+        <h2 id="t-inscription" class="h2" data-reveal>L’offre <em>Othmane SVT</em></h2>
+        <p class="lede" data-reveal>Ce qu’il annonce lui-même dans sa publication « <span class="ar" lang="ar">عرض OTHMANE SVT</span> » :</p>
+        <ol class="offer">
+          {offer.map((o, i) => (
+            <li data-reveal>
+              <span class="offer__n" aria-hidden="true">{i + 1}</span>
+              <span class="offer__ar ar" lang="ar" dir="rtl">{o.ar}</span>
+              <span class="offer__fr">{o.fr}</span>
+            </li>
+          ))}
+        </ol>
+
+        <h3 class="how__t" data-reveal>Comment ça se passe</h3>
+        <ol class="how">
+          <li data-reveal><b>Lui écrire.</b> Ses bios l’annoncent : « <span class="ar" lang="ar">التسجيل من هنا</span> » — les inscriptions se font par message.</li>
+          <li data-reveal><b>Découvrir l’offre.</b> Les détails sont dans ses stories à la une « <span class="ar" lang="ar">العرض</span> » et dans sa vidéo « Offre Othmane SVT ».</li>
+          <li data-reveal><b>Suivre le rythme.</b> Les lives sur Instagram, les séries d’exercices et leurs corrections, jusqu’au national.</li>
+        </ol>
+        <p class="insc__note" data-reveal>Tarifs, horaires et modalités : à demander directement à Othmane. Ce site n’enregistre aucune inscription.</p>
+        <div class="insc__cta" data-reveal>
+          <a class="btn" href={links.instagramDm} target="_blank" rel="noopener" data-contact="instagram-dm-offer">Demander l’offre sur Instagram <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+        </div>
+      </div>
+      <div class="insc__media" data-reveal>
+        <Poster id={P.offer.id} title={P.offer.title} img={P.offer.img} position="50% 50%" class="poster--vertical"
+          play={P.offer.play} meta={P.offer.meta} fallbackTitle="مرحبا بك ف Offre Othmane SVT"
+          playPos="left:.8rem;bottom:.9rem" creditPos="left:.8rem;top:.7rem" />
+        <p class="figcap figcap--ink">Doc. 6 — « <span class="ar" lang="ar">مرحبا بك ف Offre Othmane SVT</span> », Short du 30 septembre 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOC. 7 — CONTACT ============ -->
+  <section id="contact" class="section contact" aria-labelledby="t-contact">
+    <Contours class="contact__contours" rings={12} />
+    <div class="wrap contact__in">
+      <p class="doc doc--light" data-reveal><b>Document 7</b><span>Contact</span></p>
+      <h2 id="t-contact" class="contact__t" data-reveal>Écrire à <em>Othmane</em></h2>
+      <p class="contact__ar ar" lang="ar" dir="rtl" data-reveal><span dir="rtl">{voice.welcome.ar} 💚</span><small>{voice.welcome.source}</small></p>
+      <ul class="clinks">
+        <li data-reveal><a class="clink clink--primary" href={links.instagramDm} target="_blank" rel="noopener" data-contact="instagram-dm"><span class="clink__k">Message direct</span><span class="clink__v">Instagram · @{identity.handle}</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        {links.whatsapp && (
+          <li data-reveal><a class="clink" href={`https://wa.me/${links.whatsapp}`} target="_blank" rel="noopener" data-contact="whatsapp"><span class="clink__k">WhatsApp</span><span class="clink__v">Inscriptions</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        )}
+        <li data-reveal><a class="clink" href={links.instagram} target="_blank" rel="noopener" data-contact="instagram"><span class="clink__k">Instagram</span><span class="clink__v">Lives, séries, corrections</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li data-reveal><a class="clink" href={links.youtube} target="_blank" rel="noopener" data-contact="youtube"><span class="clink__k">YouTube</span><span class="clink__v">Cours et corrections complètes</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li data-reveal><a class="clink" href={links.tiktok} target="_blank" rel="noopener" data-contact="tiktok"><span class="clink__k">TikTok</span><span class="clink__v">Les formats courts</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- shared bits ---------- */
+  .quote { border-inline-start: 2px solid var(--red); padding-inline-start: 1.1rem; display: grid; gap: .45rem; }
+  .quote blockquote { margin: 0; display: grid; gap: .35rem; }
+  .quote__ar { font-weight: 600; font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.95rem); line-height: 1.55; text-align: right; color: var(--ink); }
+  .quote__fr { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4; color: var(--ink-soft); }
+  .quote figcaption { font-size: .74rem; color: var(--ink-soft); letter-spacing: .01em; }
+  .quote--night { border-color: var(--red-on-dark); }
+  .quote--night .quote__ar { color: var(--on-night); }
+  .quote--night .quote__fr, .quote--night figcaption { color: var(--on-night-soft); }
+  .figcap { margin-top: .8rem; font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--on-night-soft); }
+  .figcap--ink { color: var(--ink-soft); }
+  :global(.poster--vertical) { aspect-ratio: 9 / 16; }
+  :global(.poster--wide) { aspect-ratio: 16 / 9; }
+  /* vertical Shorts: YouTube pads them into a 16:9 frame → crop to the central 9:16 column */
+  :global(.poster--vertical .poster__img) { width: 316%; left: 50%; transform: translateX(-50%); max-width: none; }
+  :global(.poster--vertical:hover .poster__img) { transform: translateX(-50%) scale(1.02); }
+
+  /* ---------- HERO ---------- */
+  .hero { --H: clamp(620px, calc(100svh - 96px), 900px); position: relative; overflow: hidden; background: var(--paper); }
+  :global(.hero__contours) { position: absolute; left: -14%; top: -12%; width: 70%; height: 120%; color: var(--bottle); opacity: .11; pointer-events: none; }
+  .hero__photo { position: relative; }
+  .hero__photo :global(.poster) { height: 100%; width: 100%; background: transparent; }
+  .hero__photo :global(.poster__btn) { -webkit-mask-image: var(--mask); mask-image: var(--mask); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .hero__grid { position: relative; z-index: 2; pointer-events: none; }
+  .hero__text { pointer-events: auto; }
+  .hero__photo :global(.poster.is-fallback .poster__btn) { -webkit-mask-image: none; mask-image: none; }
+  .hero__doc { margin-bottom: 1.2rem; }
+  .hero__name { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .8; letter-spacing: -.01em; display: grid; }
+  .hero__first { font-size: clamp(4.6rem, 1.6rem + 12vw, 10.5rem); color: var(--ink); }
+  .hero__svt { font-size: clamp(4.6rem, 1.6rem + 12vw, 10.5rem); color: var(--bottle); display: inline-flex; align-items: flex-start; gap: .9rem; }
+  .hero__lvl { font-family: var(--display); font-weight: 600; font-size: clamp(.95rem, .8rem + .5vw, 1.2rem); letter-spacing: .16em; line-height: 1; color: var(--ink); border: 1.5px solid var(--ink); padding: .4rem .6rem .3rem; margin-top: .9em; }
+  .hero__annot { display: flex; align-items: center; gap: .6rem; margin: .7rem 0 2rem; color: var(--red); }
+  .hero__annot .leader { width: 56px; transform: scaleX(-1); }
+  .hero__annot .hand { font-size: clamp(1.45rem, 1.2rem + .9vw, 1.9rem); line-height: 1; transform: rotate(-2deg); }
+  .hero__quote { max-width: 34rem; }
+  .triad { display: flex; flex-wrap: wrap; gap: .25rem 0; margin-top: 1.6rem; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; }
+  .triad li { display: inline-flex; align-items: center; }
+  .triad li + li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--bottle); margin: 0 .85rem; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+  @media (min-width: 1000px) {
+    .hero { min-height: var(--H); display: flex; align-items: center; }
+    .hero__photo { position: absolute; right: 0; top: 0; bottom: 0; width: min(calc(var(--H) * .86), 54vw); --mask: linear-gradient(90deg, transparent 0%, transparent 9%, #000 32%), linear-gradient(180deg, #000 85%, transparent 100%); }
+    .hero__photo :global(.poster__img) { transform: scale(1.16); transform-origin: 100% 0; }
+    .hero__photo :global(.poster:hover .poster__img) { transform: scale(1.18); }
+    .hero__grid { padding-block: 3.5rem 4rem; }
+    .hero__text { width: min(100%, calc(100vw - min(calc(var(--H) * .86), 54vw) - var(--gutter) - 1rem)); max-width: 640px; }
+  }
+  @media (min-width: 1000px) and (max-width: 1240px) {
+    .hero__first, .hero__svt { font-size: clamp(4.6rem, 8.6vw, 7rem); }
+  }
+  @media (max-width: 999px) {
+    .hero__photo { height: clamp(440px, 136vw, 560px); --mask: linear-gradient(180deg, #000 0%, #000 80%, transparent 99%), linear-gradient(90deg, transparent 0%, #000 21%); }
+    .hero__photo :global(.poster__img) { object-position: 100% 10% !important; transform: scale(1.08); transform-origin: 100% 0; }
+    .hero__photo :global(.poster:hover .poster__img) { transform: scale(1.08); }
+    .hero__photo :global(.poster__play) { bottom: 3.2rem !important; left: 1rem !important; right: auto !important; }
+    .hero__grid { margin-top: -1.4rem; padding-bottom: 3.5rem; }
+    :global(.hero__contours) { left: -40%; top: 30%; width: 180%; height: 80%; }
+  }
+  @media (min-width: 640px) and (max-width: 999px) {
+    .hero__photo { height: 620px; width: 82%; margin-left: auto; }
+    .hero__grid { margin-top: -8rem; }
+  }
+
+  /* ---------- OTHMANE (his room) ---------- */
+  .room { overflow: hidden; }
+  .room__glow { position: absolute; left: -10%; top: 10%; width: 60%; height: 80%; background: radial-gradient(closest-side, rgba(63,212,106,.22), transparent 75%); pointer-events: none; }
+  .room__grid { display: grid; gap: 3rem; position: relative; }
+  .room__media { max-width: 380px; width: 100%; }
+  .room__media :global(.poster) { border-radius: 2px; box-shadow: 0 30px 80px -30px rgba(63,212,106,.35); }
+  .room__text { display: grid; gap: 1.6rem; align-content: start; }
+  .data { display: grid; border-top: 1px solid rgba(238,240,234,.15); margin: 0; }
+  .data div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid rgba(238,240,234,.15); }
+  .data dt { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--on-night-soft); padding-top: .2rem; }
+  .data dd { margin: 0; }
+  .data small { display: block; color: var(--on-night-soft); font-size: .8rem; }
+  @media (min-width: 900px) { .room__grid { grid-template-columns: minmax(300px, 380px) 1fr; gap: clamp(3rem, 6vw, 7rem); align-items: center; } }
+  @media (max-width: 899px) { .room__media { margin-inline: auto; max-width: 320px; } .data div { grid-template-columns: 1fr; gap: .15rem; } }
+
+  /* ---------- MÉTHODE ---------- */
+  .methode__head { display: grid; gap: 1.5rem; }
+  @media (min-width: 1000px) {
+    .methode__head { grid-template-columns: 1.2fr 1fr; column-gap: 5rem; }
+    .methode__head > .doc, .methode__head > .h2 { grid-column: 1; }
+    .methode__head > .lede { grid-column: 2; grid-row: 2; align-self: end; border-left: 1px solid var(--paper-line); padding-left: 2rem; }
+  }
+  .methode .h2 { font-size: clamp(3.4rem, 2rem + 6.5vw, 7.5rem); }
+  .steps { display: grid; gap: 0; margin-top: 3.5rem; border-top: 1px solid var(--ink); counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr; gap: .2rem 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--paper-line); align-items: baseline; }
+  .steps__n { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--red); grid-row: span 2; }
+  .steps b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1; color: var(--bottle); }
+  .steps span:last-child { color: var(--ink-soft); }
+  .steps__note { font-size: .74rem; color: var(--ink-soft); margin-top: .7rem; }
+  @media (min-width: 900px) {
+    .steps { grid-template-columns: repeat(3, 1fr); border-top: 0; }
+    .steps li { border-top: 1px solid var(--ink); border-bottom: 0; padding: 1.4rem 1.5rem 0 0; grid-template-columns: 1fr; }
+    .steps__n { grid-row: auto; }
+  }
+  .methode__tablet { display: grid; gap: 2.5rem; margin-top: clamp(3.5rem, 6vw, 6rem); align-items: center; }
+  .methode__poster { max-width: 340px; width: 100%; }
+  .grid3 { display: grid; gap: 1rem; max-width: 30rem; }
+  .grid3__title { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.7rem); line-height: 1; color: var(--red); transform: rotate(-1.5deg); transform-origin: left; }
+  .grid3__ar { font-size: 1.5rem; font-weight: 600; text-align: right; }
+  .grid3__list { display: grid; gap: .1rem; border-top: 1px solid var(--ink); }
+  .grid3__list li { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--paper-line); font-family: var(--display); font-weight: 600; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .02em; }
+  .m { width: 18px; height: 18px; border-radius: 50%; flex: none; border: 1.5px solid var(--ink); }
+  .m--ok { background: var(--bottle); border-color: var(--bottle); }
+  .m--mid { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+  .m--no { background: transparent; border-color: var(--red); }
+  .grid3__src { font-size: .78rem; color: var(--ink-soft); }
+  @media (min-width: 800px) { .methode__tablet { grid-template-columns: 340px 1fr; gap: clamp(3rem, 8vw, 8rem); } }
+  @media (max-width: 799px) { .methode__poster { margin-inline: auto; max-width: 300px; } }
+
+  /* ---------- PROGRAMME (strata) ---------- */
+  .section--top { padding-top: clamp(4.5rem, 3rem + 7vw, 9rem); padding-bottom: 3rem; }
+  .programme__head { display: grid; gap: 1.5rem; }
+  .strata { margin: 0; padding: 0; list-style: none; }
+  .stratum { position: relative; --bg: var(--paper); background: var(--bg); color: var(--fg, var(--ink)); }
+  .stratum__edge { position: absolute; left: 0; right: 0; top: -39px; width: 100%; height: 40px; fill: var(--bg); }
+  .stratum--1 { --bg: #e6e4dc; }
+  .stratum--2 { --bg: #d7dcd2; }
+  .stratum--3 { --bg: #b9c6b8; }
+  .stratum--4 { --bg: #2e5c3f; --fg: var(--on-night); }
+  .stratum--5 { --bg: #1d4a2e; --fg: var(--on-night); }
+  .stratum--6 { --bg: #123a22; --fg: var(--on-night); }
+  .stratum--bed { --bg: var(--night); --fg: var(--on-night); }
+  .stratum__in { display: grid; gap: .5rem 2rem; padding-block: 2.4rem 2.6rem; position: relative; }
+  .stratum__n { font-family: var(--serif); font-style: italic; font-size: 1.1rem; opacity: .7; }
+  .stratum__t { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: .95; }
+  .stratum__t .ar { display: block; font-size: .5em; font-weight: 500; opacity: .8; text-transform: none; margin-top: .35rem; text-align: left; }
+  .stratum__items { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: .95rem; margin-top: .4rem; }
+  .stratum__items li { position: relative; padding-left: 1rem; }
+  .stratum__items li::before { content: ''; position: absolute; left: 0; top: .72em; width: 6px; height: 1px; background: currentColor; }
+  .stratum--4 .stratum__items, .stratum--5 .stratum__items, .stratum--6 .stratum__items { color: #d6e0d8; }
+  .stratum__quote { margin-top: 1rem; max-width: 30rem; }
+  .stratum--bed .stratum__in { padding-bottom: 1rem; }
+  @media (min-width: 900px) {
+    .stratum__in { grid-template-columns: 4rem minmax(240px, 1fr) 1.5fr; align-items: baseline; }
+    .stratum__items { margin-top: 0; }
+    .stratum--bed .stratum__in { grid-template-columns: 4rem minmax(240px, 1fr) 1.5fr; }
+  }
+
+  /* ---------- VIDÉOS ---------- */
+  .videos { padding-top: 3rem; }
+  .videos__head { display: grid; gap: 1.5rem; max-width: 760px; margin-bottom: 3rem; }
+  .vgrid { display: grid; gap: 2.2rem 1.6rem; }
+  .vcard { display: grid; gap: .7rem; align-content: start; }
+  .vcard__t { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 1.3rem; line-height: 1.05; letter-spacing: .01em; }
+  .vcard__ar { color: var(--on-night-soft); font-size: 1rem; text-align: right; }
+  @media (min-width: 760px) {
+    .vgrid { grid-template-columns: repeat(6, 1fr); }
+    .vcard--1 { grid-column: span 4; }
+    .vcard--4 { grid-column: 5 / span 2; grid-row: 1 / span 2; }
+    .vcard--2 { grid-column: span 2; }
+    .vcard--3 { grid-column: span 2; }
+    .vcard--vertical :global(.poster) { max-height: 640px; }
+  }
+  @media (max-width: 759px) { .vcard--vertical { max-width: 300px; } }
+  .ig { margin-top: 4.5rem; }
+  .ig__t { font-family: var(--sans); font-weight: 400; font-size: 1rem; color: var(--on-night-soft); margin-bottom: 1.2rem; }
+  .ig__t .hand { font-size: 2rem; color: var(--signal); margin-right: .3rem; }
+  .ig__list { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .ig__list { grid-template-columns: repeat(3, 1fr); } }
+  .ig__item { min-height: 210px; position: relative; }
+  .ig__item.is-loaded { min-height: 0; }
+  .ig__item :global(iframe) { width: 100%; height: 640px; border: 0; background: #fff; border-radius: 2px; }
+  .ig__btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: space-between; gap: 1rem; width: 100%; height: 100%; min-height: 210px; padding: 1.3rem; border: 1px solid rgba(238,240,234,.18); background: linear-gradient(160deg, rgba(18,77,40,.45), rgba(7,19,12,.2)); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+  .ig__btn:hover { border-color: var(--signal); background: linear-gradient(160deg, rgba(18,77,40,.7), rgba(7,19,12,.3)); }
+  .ig__btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .ig__cap { font-family: var(--ar); font-size: 1.25rem; line-height: 1.45; font-weight: 500; unicode-bidi: plaintext; }
+  .ig__label { font-size: .85rem; color: var(--on-night-soft); }
+  .ig__go { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; color: var(--signal); }
+  .ig__note { font-size: .74rem; color: var(--on-night-soft); margin-top: .8rem; }
+  .videos__more { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 3rem; }
+
+  /* ---------- INSCRIPTION ---------- */
+  .inscription { overflow: hidden; }
+  :global(.inscription__contours) { position: absolute; right: -25%; top: -10%; width: 80%; height: 90%; color: var(--bottle); opacity: .09; pointer-events: none; }
+  .insc__grid { display: grid; gap: 3rem; position: relative; }
+  .insc__text { display: grid; gap: 1.5rem; align-content: start; }
+  .offer { display: grid; border-top: 1px solid var(--ink); }
+  .offer li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .1rem 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--paper-line); }
+  .offer__n { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--red); grid-row: span 2; line-height: 1.2; }
+  .offer__ar { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); font-weight: 600; color: var(--bottle); text-align: right; line-height: 1.4; }
+  .offer__fr { color: var(--ink-soft); font-family: var(--serif); font-style: italic; font-size: 1.1rem; }
+  .how__t { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; margin-top: 1rem; }
+  .how { display: grid; gap: 1rem; counter-reset: h; padding: 0; list-style: none; }
+  .how li { counter-increment: h; position: relative; padding-left: 2.6rem; color: var(--ink-soft); }
+  .how li::before { content: counter(h); position: absolute; left: 0; top: -.1rem; width: 1.8rem; height: 1.8rem; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 600; color: var(--ink); font-size: .95rem; }
+  .how b { color: var(--ink); font-weight: 600; }
+  .insc__note { font-size: .85rem; color: var(--ink-soft); border-left: 2px solid var(--paper-line); padding-left: .9rem; }
+  .insc__media { max-width: 340px; width: 100%; }
+  @media (min-width: 900px) { .insc__grid { grid-template-columns: 1.3fr minmax(280px, 340px); gap: clamp(3rem, 8vw, 8rem); align-items: start; } .insc__media { position: sticky; top: 100px; } }
+  @media (max-width: 899px) { .insc__media { margin-inline: auto; max-width: 300px; } }
+
+  /* ---------- CONTACT ---------- */
+  .contact { background: var(--bottle); color: #fff; overflow: hidden; }
+  :global(.contact__contours) { position: absolute; left: 30%; top: -20%; width: 100%; height: 140%; color: #fff; opacity: .08; pointer-events: none; }
+  .contact__in { position: relative; display: grid; gap: 1.5rem; }
+  .doc--light, .doc--light b { color: #e9f1eb; }
+  .contact__t { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3.6rem, 1.8rem + 8vw, 9rem); line-height: .85; }
+  .contact__t em { font-family: var(--hand); font-style: normal; text-transform: none; font-weight: 400; color: #fff; display: inline-block; transform: rotate(-3deg); font-size: 1.05em; }
+  .contact__ar { font-size: 1.4rem; font-weight: 500; text-align: right; max-width: 40rem; margin-inline-start: auto; }
+  .contact__ar small { display: block; font-family: var(--sans); direction: ltr; font-size: .72rem; opacity: .75; }
+  .clinks { display: grid; border-top: 1px solid rgba(255,255,255,.35); margin-top: 1rem; }
+  .clink { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'k a' 'v a'; align-items: center; gap: .1rem 1rem; padding: 1.3rem 0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); transition: padding var(--dur) var(--ease), background var(--dur) var(--ease); }
+  .clink:hover { padding-inline: .8rem; background: rgba(255,255,255,.06); }
+  .clink__k { grid-area: k; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); line-height: 1; }
+  .clink__v { grid-area: v; font-size: .9rem; color: #d9e7dd; }
+  .clink__a { grid-area: a; font-size: 1.8rem; }
+  .clink--primary { background: #fff; color: var(--bottle-deep); padding-inline: 1.2rem; border-bottom: 0; margin-block: .6rem .2rem; border-radius: var(--radius); }
+  .clink--primary .clink__v { color: var(--bottle); }
+  .clink--primary:hover { background: var(--paper); padding-inline: 1.6rem; }
+  .contact :focus-visible { outline-color: #fff; }
+  @media (min-width: 900px) {
+    .contact__in { grid-template-columns: 1.2fr 1fr; column-gap: 5rem; }
+    .contact__in > .doc, .contact__t, .contact__ar { grid-column: 1; }
+    .clinks { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin-top: 0; }
+  }
+</style>

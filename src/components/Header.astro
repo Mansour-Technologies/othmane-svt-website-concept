@@ -1,0 +1,116 @@
+---
+import { nav, links, voice } from '../data/site';
+import { url } from '../lib/url';
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href={url('')}>
+      <span class="brand__hand" aria-hidden="true">Othmane_SVT</span>
+      <span class="brand__lvl" aria-hidden="true">2BAC</span>
+      <span class="sr-only">Othmane SVT — accueil</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ol>
+        {nav.map((n, i) => (
+          <li><a href={url(`#${n.id}`)} data-spy={n.id}><span class="nav__n" aria-hidden="true">{i + 1}</span>{n.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <a class="bar__cta" href={links.instagramDm} target="_blank" rel="noopener">Écrire à Othmane<span class="sr-only"> sur Instagram (nouvel onglet)</span></a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu-drawer" aria-expanded="false" data-menu-open>
+      <span>Menu</span><span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <dialog class="drawer" id="menu-drawer" aria-label="Menu" data-drawer>
+    <div class="drawer__top wrap">
+      <span class="drawer__hand" aria-hidden="true">Othmane_SVT</span>
+      <button class="drawer__close" type="button" data-menu-close>Fermer <span aria-hidden="true">×</span></button>
+    </div>
+    <nav class="wrap" aria-label="Navigation mobile">
+      <ol class="drawer__list">
+        {nav.map((n, i) => (
+          <li><a href={url(`#${n.id}`)} data-drawer-link><span class="drawer__num" aria-hidden="true">Doc. {i + 1}</span>{n.label}</a></li>
+        ))}
+      </ol>
+      <a class="btn drawer__cta" href={links.instagramDm} target="_blank" rel="noopener">Écrire à Othmane sur Instagram <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+      <p class="drawer__ar ar" lang="ar" dir="rtl">{voice.bio.ar}</p>
+      <p class="drawer__foot">
+        <a href={links.instagram} rel="noopener" target="_blank">Instagram<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href={links.youtube} rel="noopener" target="_blank">YouTube<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href={links.tiktok} rel="noopener" target="_blank">TikTok<span class="sr-only"> (nouvel onglet)</span></a>
+      </p>
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--paper-line); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; margin-right: auto; line-height: 1; }
+  .brand__hand { font-family: var(--hand); font-size: 2rem; color: var(--bottle); transform: rotate(-3deg) translateY(2px); display: inline-block; }
+  .brand__lvl { font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .14em; border: 1px solid var(--ink); padding: .2rem .45rem .15rem; }
+  .nav ol { display: flex; gap: clamp(.9rem, .3rem + 1.1vw, 1.8rem); list-style: none; margin: 0; padding: 0; }
+  .nav a { display: inline-flex; gap: .35rem; align-items: baseline; font-size: .9rem; font-weight: 450; text-decoration: none; padding-block: .5rem; position: relative; color: var(--ink-soft); transition: color var(--dur) var(--ease); }
+  .nav__n { font-family: var(--serif); font-style: italic; color: var(--red); font-size: .95rem; }
+  .nav a:hover, .nav a.is-current { color: var(--ink); }
+  .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 350ms var(--ease); }
+  .nav a:hover::after, .nav a.is-current::after { transform: scaleX(1); }
+  .bar__cta { display: inline-flex; align-items: center; min-height: 42px; padding: 0 1.05rem; border-radius: var(--radius); background: var(--bottle); color: #fff; font-weight: 600; font-size: .88rem; text-decoration: none; white-space: nowrap; }
+  .bar__cta:hover { background: var(--bottle-deep); }
+  .menu-btn { display: none; align-items: center; gap: .7rem; min-height: 44px; padding: 0 .5rem 0 .95rem; background: none; border: 1px solid var(--ink); color: var(--ink); border-radius: var(--radius); cursor: pointer; font-weight: 600; font-size: .9rem; }
+  .menu-btn__icon { display: grid; gap: 5px; width: 26px; padding-right: 4px; }
+  .menu-btn__icon i { display: block; height: 1.5px; background: currentColor; }
+  .menu-btn__icon i:last-child { width: 60%; justify-self: end; background: var(--red); }
+  @media (max-width: 1100px) { .nav { display: none; } .menu-btn { display: inline-flex; } }
+  @media (max-width: 560px) { .bar__cta { display: none; } .bar { gap: .75rem; } }
+  @media (max-width: 370px) { .brand__lvl { display: none; } .brand__hand { font-size: 1.75rem; } }
+
+  .drawer { margin: 0; padding: 0; border: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; background: var(--night); color: var(--on-night); overflow-y: auto; }
+  .drawer::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background: repeating-radial-gradient(ellipse at 110% -10%, transparent 0 34px, rgba(63,212,106,.09) 34px 35px); }
+  .drawer::backdrop { background: rgba(7,19,12,.5); }
+  .drawer[open] { animation: drawer-in 300ms var(--ease); }
+  @keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .drawer__top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; border-bottom: 1px solid rgba(255,255,255,.1); position: relative; }
+  .drawer__hand { font-family: var(--hand); font-size: 2rem; color: var(--signal); transform: rotate(-3deg); }
+  .drawer__close { background: none; border: 1px solid rgba(255,255,255,.45); color: inherit; min-height: 44px; padding: 0 1rem; border-radius: var(--radius); cursor: pointer; font-weight: 600; }
+  .drawer__close span { font-size: 1.25rem; margin-left: .35rem; }
+  .drawer__list { list-style: none; margin: 0; padding: .5rem 0; position: relative; }
+  .drawer__list a { display: flex; align-items: baseline; gap: 1rem; padding: .75rem 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.1rem, 1.5rem + 3vw, 2.9rem); line-height: 1; text-decoration: none; color: var(--on-night); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .drawer__list a:hover { color: var(--signal); }
+  .drawer__num { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; font-size: 1rem; color: var(--on-night-soft); min-width: 3.6rem; }
+  .drawer__cta { margin-top: 1.75rem; width: 100%; background: var(--signal); border-color: var(--signal); color: var(--night); }
+  .drawer__cta:hover { background: #fff; border-color: #fff; }
+  .drawer__ar { margin-top: 1.75rem; font-size: 1.3rem; color: var(--on-night); text-align: right; }
+  .drawer__foot { display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 1.25rem 0 2rem; font-size: .95rem; position: relative; }
+</style>
+
+<script>
+  const drawer = document.querySelector<HTMLDialogElement>('[data-drawer]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+  if (drawer && openBtn && closeBtn) {
+    const close = () => drawer.close();
+    openBtn.addEventListener('click', () => { drawer.showModal(); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus(); });
+    closeBtn.addEventListener('click', close);
+    drawer.querySelectorAll('[data-drawer-link]').forEach((a) => a.addEventListener('click', close));
+    drawer.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+      if (!location.hash || document.activeElement === document.body || drawer.contains(document.activeElement)) openBtn.focus({ preventScroll: true });
+    });
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) close(); });
+    drawer.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button'));
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia('(min-width: 1101px)').addEventListener('change', (m) => { if (m.matches && drawer.open) close(); });
+  }
+  const spy = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) spy.forEach((a) => a.classList.toggle('is-current', a.dataset.spy === e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  spy.forEach((a) => { const t = document.getElementById(a.dataset.spy!); if (t) io.observe(t); });
+</script>

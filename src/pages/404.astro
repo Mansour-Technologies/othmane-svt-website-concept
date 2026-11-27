@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page introuvable — Othmane SVT · Concept" description="Cette page n’existe pas.">
+  <section class="nf">
+    <div class="wrap">
+      <p class="doc"><b>Document 404</b><span>Page introuvable</span></p>
+      <h1 class="h2">Ce document <em>n’existe pas</em></h1>
+      <p class="lede">Revenez à la page d’accueil pour découvrir Othmane SVT.</p>
+      <p><a class="btn" href={url('')}>Retour à l’accueil <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: clamp(5rem, 12vw, 10rem); }
+  .nf .wrap { display: grid; gap: 1.5rem; }
+</style>

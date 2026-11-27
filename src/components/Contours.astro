@@ -1,0 +1,21 @@
+---
+/** Original topographic contour lines (hand-tuned bezier rings) — a quiet Earth-science texture. */
+interface Props { class?: string; rings?: number }
+const { class: cls, rings = 9 } = Astro.props;
+const paths: string[] = [];
+for (let i = 0; i < rings; i++) {
+  const k = 1 + i * 0.32;
+  const cx = 300, cy = 260;
+  const rx = 38 * k, ry = 26 * k;
+  const w = (n: number) => (Math.sin(i * 1.7 + n) * 6 * (1 + i * 0.12)).toFixed(1);
+  paths.push(
+    `M${cx - rx},${cy} C${cx - rx},${cy - ry * 1.1 + +w(1)} ${cx - rx * .2},${cy - ry * 1.35} ${cx + rx * .35},${cy - ry + +w(2)} ` +
+    `S${cx + rx * 1.15},${cy - ry * .2 + +w(3)} ${cx + rx},${cy + ry * .3} ` +
+    `S${cx + rx * .1},${cy + ry * 1.25 + +w(4)} ${cx - rx * .45},${cy + ry * .95} ` +
+    `S${cx - rx},${cy + ry * .4 + +w(5)} ${cx - rx},${cy}Z`
+  );
+}
+---
+<svg class:list={['contours', cls]} viewBox="0 0 600 520" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  {paths.map((d, i) => <path d={d} fill="none" stroke="currentColor" stroke-width={i % 4 === 3 ? 1.1 : 0.6} />)}
+</svg>
