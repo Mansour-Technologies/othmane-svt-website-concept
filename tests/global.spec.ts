@@ -34,7 +34,7 @@ test('home: loads, notice, noindex, attribution, no console errors, no missing a
   await expect(page.locator('h1')).toHaveText(/Othmane\s*SVT/i);
   await expect(page.locator('.hero')).not.toContainText('Mansour');
   for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toHaveCount(1);
-  await expect(page.locator('.hero .poster__img')).toHaveAttribute('src', 'https://i.ytimg.com/vi/Qxp4_OUUDZE/maxresdefault.jpg');
+  await expect(page.locator('.hero .poster__img')).toHaveAttribute('src', 'https://i.ytimg.com/vi_webp/Qxp4_OUUDZE/maxresdefault.webp');
   await expect(page.locator('.hero .poster__credit')).toHaveText('Image : vidéo officielle YouTube — Othmane SVT');
   expect(await page.locator('.hero .poster__img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(400);
   expect(await page.locator('a[href="#"]').count()).toBe(0);
@@ -127,7 +127,7 @@ test('every official poster uses its own video image and plays its own video, on
   expect(await posters.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.poster))).toEqual(POSTERS);
   await expect(page.locator('iframe')).toHaveCount(0);
   for (const id of POSTERS) {
-    await expect(page.locator(`[data-poster="${id}"] .poster__img`)).toHaveAttribute('src', `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+    await expect(page.locator(`[data-poster="${id}"] .poster__img`)).toHaveAttribute('src', `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`);
     await expect(page.locator(`[data-poster="${id}"] button`)).toHaveAttribute('aria-label', /^Lire la vidéo officielle : /);
   }
   await page.locator('[data-poster="xdp2bG0PQXQ"] button').click();

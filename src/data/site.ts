@@ -62,7 +62,8 @@ export const voice = {
   welcome: { ar: 'مرحبا بكم عند Othmane SVT', source: 'Légende Instagram, publication épinglée' },
 };
 
-const yt = (id: string, v = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${v}.jpg`;
+/** YouTube's own WebP rendition of the video's image (about half the bytes of the JPEG). */
+const yt = (id: string, v = 'maxresdefault') => `https://i.ytimg.com/vi_webp/${id}/${v}.webp`;
 
 /** Official YouTube posters: each image is that video's own YouTube image and plays that same video. */
 export const posters = {

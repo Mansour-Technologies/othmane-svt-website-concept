@@ -273,7 +273,7 @@ const P = posters;
 
   /* ---------- HERO ---------- */
   .hero { --H: clamp(620px, calc(100svh - 96px), 900px); position: relative; overflow: hidden; background: var(--paper); }
-  :global(.hero__contours) { position: absolute; left: -14%; top: -12%; width: 70%; height: 120%; color: var(--bottle); opacity: .11; pointer-events: none; }
+  :global(.hero__contours) { position: absolute; left: -14%; top: -80px; width: 70%; height: 1000px; color: var(--bottle); opacity: .11; pointer-events: none; }
   .hero__photo { position: relative; }
   .hero__photo :global(.poster) { height: 100%; width: 100%; background: transparent; }
   .hero__photo :global(.poster__btn) { -webkit-mask-image: var(--mask); mask-image: var(--mask); -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -311,7 +311,7 @@ const P = posters;
     .hero__photo :global(.poster:hover .poster__img) { transform: scale(1.08); }
     .hero__photo :global(.poster__play) { bottom: 1rem !important; left: 1rem !important; right: auto !important; }
     .hero__grid { margin-top: 1.6rem; padding-bottom: 3.5rem; }
-    :global(.hero__contours) { left: -40%; top: 30%; width: 180%; height: 80%; }
+    :global(.hero__contours) { left: -40%; top: 520px; width: 180%; height: 640px; }
   }
   @media (min-width: 640px) and (max-width: 999px) {
     .hero__photo { height: 620px; width: 82%; margin-left: auto; }
