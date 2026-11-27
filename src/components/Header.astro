@@ -12,7 +12,7 @@ import { url } from '../lib/url';
     <nav class="nav" aria-label="Navigation principale">
       <ol>
         {nav.map((n, i) => (
-          <li><a href={url(`#${n.id}`)} data-spy={n.id}><span class="nav__n" aria-hidden="true">{i + 1}</span>{n.label}</a></li>
+          <li><a href={url(`#${n.id}`)} data-spy={n.id}><span class="nav__n" aria-hidden="true">{i + 2}</span>{n.label}</a></li>
         ))}
       </ol>
     </nav>
@@ -29,7 +29,7 @@ import { url } from '../lib/url';
     <nav class="wrap" aria-label="Navigation mobile">
       <ol class="drawer__list">
         {nav.map((n, i) => (
-          <li><a href={url(`#${n.id}`)} data-drawer-link><span class="drawer__num" aria-hidden="true">Doc. {i + 1}</span>{n.label}</a></li>
+          <li><a href={url(`#${n.id}`)} data-drawer-link><span class="drawer__num" aria-hidden="true">Doc. {i + 2}</span>{n.label}</a></li>
         ))}
       </ol>
       <a class="btn drawer__cta" href={links.instagramDm} target="_blank" rel="noopener">Écrire à Othmane sur Instagram <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>

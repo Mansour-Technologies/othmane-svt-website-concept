@@ -1,7 +1,7 @@
 ---
 /** Original topographic contour lines (hand-tuned bezier rings) — a quiet Earth-science texture. */
-interface Props { class?: string; rings?: number }
-const { class: cls, rings = 9 } = Astro.props;
+interface Props { class?: string; rings?: number; draw?: boolean }
+const { class: cls, rings = 9, draw = false } = Astro.props;
 const paths: string[] = [];
 for (let i = 0; i < rings; i++) {
   const k = 1 + i * 0.32;
@@ -16,6 +16,11 @@ for (let i = 0; i < rings; i++) {
   );
 }
 ---
-<svg class:list={['contours', cls]} viewBox="0 0 600 520" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
-  {paths.map((d, i) => <path d={d} fill="none" stroke="currentColor" stroke-width={i % 4 === 3 ? 1.1 : 0.6} />)}
+<svg class:list={['contours', cls, draw && 'contours--draw']} viewBox="0 0 600 520" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  {paths.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} fill="none" stroke="currentColor" stroke-width={i % 4 === 3 ? 1.1 : 0.6} />)}
 </svg>
+<style>
+  .contours--draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: contour-draw 2.6s cubic-bezier(.3,.6,.2,1) forwards; animation-delay: calc(var(--i) * 110ms + 200ms); }
+  @keyframes contour-draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .contours--draw path { animation: none; stroke-dashoffset: 0; } }
+</style>
