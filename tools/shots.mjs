@@ -14,12 +14,13 @@ async function page(w, h, mobile) {
 }
 async function settle(p) {
   await p.evaluate(async () => { document.documentElement.style.scrollBehavior = "auto"; for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
-  await p.waitForTimeout(900);
+  await p.waitForTimeout(3000);
 }
 const d = await page(1440, 900);
 await d.screenshot({ path: `${out}/desktop-hero.png` });
 await settle(d);
 await d.screenshot({ path: `${out}/desktop-full.png`, fullPage: true });
+await d.evaluate(() => { const h = document.querySelector('.site-header'); if (h) h.style.position = 'relative'; });
 for (const [id, name] of [['othmane', 'about'], ['methode', 'methode'], ['programme', 'services'], ['videos', 'content'], ['inscription', 'inscription'], ['contact', 'contact']]) {
   await d.locator(`#${id}`).screenshot({ path: `${out}/desktop-${name}.png` });
 }
@@ -27,7 +28,9 @@ const m = await page(375, 812, true);
 await m.screenshot({ path: `${out}/mobile-hero.png` });
 await settle(m);
 await m.screenshot({ path: `${out}/mobile-full.png`, fullPage: true });
+await m.evaluate(() => { const h = document.querySelector('.site-header'); if (h) h.style.position = 'relative'; });
 await m.locator('#contact').screenshot({ path: `${out}/mobile-contact.png` });
+await m.evaluate(() => { scrollTo(0, 0); const h = document.querySelector('.site-header'); if (h) h.style.position = ''; });
 await m.locator('[data-menu-open]').click();
 await m.waitForTimeout(500);
 await m.screenshot({ path: `${out}/mobile-nav.png` });

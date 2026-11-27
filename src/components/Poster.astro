@@ -10,8 +10,9 @@ interface Props {
   class?: string; position?: string; eager?: boolean;
   play?: string; meta?: string; fallbackTitle?: string;
   playPos?: string; creditPos?: string;
+  compact?: boolean; creditBelow?: boolean;
 }
-const { id, title, img, class: cls, position = '50% 50%', eager = false, play = 'Lire la vidéo', meta, fallbackTitle, playPos = 'left:1rem;bottom:1rem', creditPos = 'right:.8rem;bottom:.7rem;text-align:right' } = Astro.props;
+const { id, title, img, class: cls, position = '50% 50%', eager = false, play = 'Lire la vidéo', meta, fallbackTitle, playPos = 'left:1rem;bottom:1rem', creditPos = 'right:.8rem;bottom:.7rem;text-align:right', compact = false, creditBelow = false } = Astro.props;
 ---
 <div class:list={['poster', cls]} data-poster={id} data-title={title}>
   <button type="button" class="poster__btn" aria-label={`Lire la vidéo officielle : ${title}`}>
@@ -20,10 +21,11 @@ const { id, title, img, class: cls, position = '50% 50%', eager = false, play = 
       referrerpolicy="strict-origin-when-cross-origin" onerror="this.closest('.poster').classList.add('is-fallback')" />
     <span class="poster__fallback" aria-hidden="true"><b>Othmane_SVT</b><span>{fallbackTitle ?? title}</span></span>
   </button>
-  <span class="poster__play" style={playPos} aria-hidden="true">
+  <span class:list={['poster__play', compact && 'poster__play--compact']} style={playPos} aria-hidden="true">
     <i><svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></i>
-    <span>{play}{meta && <small>{meta}</small>}</span>
+    {!compact && <span>{play}{meta && <small>{meta}</small>}</span>}
   </span>
-  <p class="poster__credit" style={creditPos}>Image : vidéo officielle YouTube — {identity.channel}</p>
+  {!creditBelow && <p class="poster__credit" style={creditPos}>Image : vidéo officielle YouTube — {identity.channel}</p>}
   <slot />
 </div>
+{creditBelow && <p class="poster__credit-below">Image : vidéo officielle YouTube — {identity.channel}{meta && <> · {meta}</>}</p>}

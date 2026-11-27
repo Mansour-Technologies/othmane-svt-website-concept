@@ -175,9 +175,9 @@ export const offer = [
 
 /** Public Instagram posts shown through Instagram's official embed, loaded only on request. */
 export const instagramPosts = [
-  { code: 'DgJDMlkMsEC', caption: 'La Génétique 💚🧬', label: 'L’offre Othmane SVT' },
-  { code: 'DeNIZOHMNTv', caption: 'أحسن Série d’exercices ديال ATP & Muscle 📚💚', label: 'Série d’exercices — ATP & muscle' },
-  { code: 'DfIST4VDFmm', caption: 'Les différents MYOGRAMMES 🧠💚', label: 'Les différents myogrammes' },
+  { code: 'DgJDMlkMsEC', caption: 'La Génétique 💚🧬', label: 'Reel de l’offre — légende' },
+  { code: 'DeNIZOHMNTv', caption: 'أحسن Série d’exercices ديال ATP & Muscle 📚💚', label: 'Série d’exercices — légende' },
+  { code: 'DfIST4VDFmm', caption: 'Les différents MYOGRAMMES 🧠💚', label: 'Fiche manuscrite — légende' },
 ];
 
 export const theme = { night: '#07130C', bottle: '#124D28', paper: '#F3F2EE' };

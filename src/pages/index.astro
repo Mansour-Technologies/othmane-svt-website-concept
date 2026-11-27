@@ -17,7 +17,7 @@ const P = posters;
     </div>
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <p class="doc hero__doc"><b>Document 1</b><span>Le professeur</span><span class="ar" lang="ar">الوثيقة 1</span></p>
+        <p class="doc hero__doc"><b>Document 1</b><span>Le professeur</span><bdi class="ar" lang="ar" dir="rtl">الوثيقة 1</bdi></p>
         <h1 id="hero-title" class="hero__name">
           <span class="hero__first">Othmane</span>
           <span class="hero__svt">SVT<span class="hero__lvl">2BAC</span></span>
@@ -111,7 +111,7 @@ const P = posters;
             <li><i class="m m--mid" aria-hidden="true"></i>À revoir</li>
             <li><i class="m m--no" aria-hidden="true"></i>Pas encore travaillé</li>
           </ul>
-          <p class="grid3__src">Sa fiche, dans le Short « <span class="ar" lang="ar">أسهل طريقة تفهم بها الدرس ديال SVT</span> ».</p>
+          <p class="grid3__src">Sa fiche, dans son Short sur « la façon la plus simple de comprendre un cours de SVT ».</p>
         </div>
       </div>
     </div>
@@ -165,7 +165,7 @@ const P = posters;
           <article class:list={['vcard', `vcard--${i + 1}`, v.vertical && 'vcard--vertical']} data-reveal>
             <Poster id={v.id} title={v.title} img={v.img} class={v.vertical ? 'poster--vertical' : 'poster--wide'}
               position={v.vertical ? '50% 40%' : '50% 50%'} play="Lire" meta={v.meta} fallbackTitle={v.short}
-              playPos="left:.8rem;bottom:.8rem" creditPos="right:.7rem;top:.6rem;text-align:right" />
+              compact creditBelow playPos="right:.7rem;bottom:.7rem" />
             <h3 class="vcard__t">{v.short}</h3>
             {v.ar && <p class="vcard__ar ar" lang="ar" dir="rtl">{v.ar}</p>}
           </article>
@@ -176,11 +176,11 @@ const P = posters;
         <h3 class="ig__t" data-reveal><span class="hand">Sur Instagram</span> — ses publications officielles</h3>
         <ul class="ig__list">
           {instagramPosts.map((p) => (
-            <li class="ig__item" data-ig={p.code} data-label={p.label} data-reveal>
-              <button type="button" class="ig__btn" aria-label={`Afficher la publication Instagram officielle : ${p.label}`}>
-                <span class="ig__cap">{p.caption}</span>
+            <li class="ig__item" data-ig={p.code} data-label={p.caption} data-reveal>
+              <button type="button" class="ig__btn" aria-label={`Afficher la publication Instagram officielle : ${p.caption}`}>
                 <span class="ig__label">{p.label}</span>
-                <span class="ig__go">Afficher la publication <span aria-hidden="true">↗</span></span>
+                <span class="ig__cap" dir="auto">{p.caption}</span>
+                <span class="ig__go hand">Voir la publication ici <span aria-hidden="true">→</span></span>
               </button>
             </li>
           ))}
@@ -202,7 +202,7 @@ const P = posters;
       <div class="insc__text">
         <p class="doc" data-reveal><b>Document 6</b><span>S’inscrire</span><span class="ar" lang="ar">التسجيل</span></p>
         <h2 id="t-inscription" class="h2" data-reveal>L’offre <em>Othmane SVT</em></h2>
-        <p class="lede" data-reveal>Ce qu’il annonce lui-même dans sa publication « <span class="ar" lang="ar">عرض OTHMANE SVT</span> » :</p>
+        <p class="lede" data-reveal>Ce qu’il annonce lui-même dans sa publication «&nbsp;<bdi class="ar" lang="ar" dir="rtl">عرض</bdi>&nbsp;» — « l’offre » — d’Othmane SVT :</p>
         <ol class="offer">
           {offer.map((o, i) => (
             <li data-reveal>
@@ -215,8 +215,8 @@ const P = posters;
 
         <h3 class="how__t" data-reveal>Comment ça se passe</h3>
         <ol class="how">
-          <li data-reveal><b>Lui écrire.</b> Ses bios l’annoncent : « <span class="ar" lang="ar">التسجيل من هنا</span> » — les inscriptions se font par message.</li>
-          <li data-reveal><b>Découvrir l’offre.</b> Les détails sont dans ses stories à la une « <span class="ar" lang="ar">العرض</span> » et dans sa vidéo « Offre Othmane SVT ».</li>
+          <li data-reveal><b>Lui écrire.</b> Ses bios l’annoncent : «&nbsp;<bdi class="ar" lang="ar" dir="rtl">التسجيل من هنا</bdi>&nbsp;» — les inscriptions se font par message.</li>
+          <li data-reveal><b>Découvrir l’offre.</b> Les détails sont dans ses stories à la une «&nbsp;<bdi class="ar" lang="ar" dir="rtl">العرض</bdi>&nbsp;» et dans sa vidéo « Offre Othmane SVT ».</li>
           <li data-reveal><b>Suivre le rythme.</b> Les lives sur Instagram, les séries d’exercices et leurs corrections, jusqu’au national.</li>
         </ol>
         <p class="insc__note" data-reveal>Tarifs, horaires et modalités : à demander directement à Othmane. Ce site n’enregistre aucune inscription.</p>
@@ -228,7 +228,7 @@ const P = posters;
         <Poster id={P.offer.id} title={P.offer.title} img={P.offer.img} position="50% 50%" class="poster--vertical"
           play={P.offer.play} meta={P.offer.meta} fallbackTitle="مرحبا بك ف Offre Othmane SVT"
           playPos="left:.8rem;bottom:.9rem" creditPos="left:.8rem;top:.7rem" />
-        <p class="figcap figcap--ink">Doc. 6 — « <span class="ar" lang="ar">مرحبا بك ف Offre Othmane SVT</span> », Short du 30 septembre 2026.</p>
+        <p class="figcap figcap--ink">Doc. 6 — Son Short « Offre Othmane SVT », 30 septembre 2026.</p>
       </div>
     </div>
   </section>
@@ -245,9 +245,9 @@ const P = posters;
         {links.whatsapp && (
           <li data-reveal><a class="clink" href={`https://wa.me/${links.whatsapp}`} target="_blank" rel="noopener" data-contact="whatsapp"><span class="clink__k">WhatsApp</span><span class="clink__v">Inscriptions</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
         )}
-        <li data-reveal><a class="clink" href={links.instagram} target="_blank" rel="noopener" data-contact="instagram"><span class="clink__k">Instagram</span><span class="clink__v">Lives, séries, corrections</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li data-reveal><a class="clink" href={links.youtube} target="_blank" rel="noopener" data-contact="youtube"><span class="clink__k">YouTube</span><span class="clink__v">Cours et corrections complètes</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li data-reveal><a class="clink" href={links.tiktok} target="_blank" rel="noopener" data-contact="tiktok"><span class="clink__k">TikTok</span><span class="clink__v">Les formats courts</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li data-reveal><a class="clink" href={links.instagram} target="_blank" rel="noopener" data-contact="instagram"><span class="clink__k">Instagram</span><span class="clink__v">Lives • Exercices • Corrections</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li data-reveal><a class="clink" href={links.youtube} target="_blank" rel="noopener" data-contact="youtube"><span class="clink__k">YouTube</span><span class="clink__v">Les corrections complètes, jusqu’à 1 h 44</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li data-reveal><a class="clink" href={links.tiktok} target="_blank" rel="noopener" data-contact="tiktok"><span class="clink__k">TikTok</span><span class="clink__v">Othmane SVT | 2BAC — les formats courts</span><span class="clink__a" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
   </section>
@@ -257,7 +257,7 @@ const P = posters;
   /* ---------- shared bits ---------- */
   .quote { border-inline-start: 2px solid var(--red); padding-inline-start: 1.1rem; display: grid; gap: .45rem; }
   .quote blockquote { margin: 0; display: grid; gap: .35rem; }
-  .quote__ar { font-weight: 600; font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.95rem); line-height: 1.55; text-align: right; color: var(--ink); }
+  .quote__ar { text-wrap: balance; font-weight: 600; font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.95rem); line-height: 1.55; text-align: right; color: var(--ink); }
   .quote__fr { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4; color: var(--ink-soft); }
   .quote figcaption { font-size: .74rem; color: var(--ink-soft); letter-spacing: .01em; }
   .quote--night { border-color: var(--red-on-dark); }
@@ -296,7 +296,7 @@ const P = posters;
 
   @media (min-width: 1000px) {
     .hero { min-height: var(--H); display: flex; align-items: center; }
-    .hero__photo { position: absolute; right: 0; top: 0; bottom: 0; width: min(calc(var(--H) * .86), 54vw); --mask: linear-gradient(90deg, transparent 0%, transparent 9%, #000 32%), linear-gradient(180deg, #000 85%, transparent 100%); }
+    .hero__photo { position: absolute; right: 0; top: 0; bottom: 0; width: min(calc(var(--H) * .86), 54vw); --mask: linear-gradient(90deg, transparent 0%, transparent 9%, #000 32%), linear-gradient(180deg, #000 0%, #000 100%); }
     .hero__photo :global(.poster__img) { transform: scale(1.16); transform-origin: 100% 0; }
     .hero__photo :global(.poster:hover .poster__img) { transform: scale(1.18); }
     .hero__grid { padding-block: 3.5rem 4rem; }
@@ -306,16 +306,16 @@ const P = posters;
     .hero__first, .hero__svt { font-size: clamp(4.6rem, 8.6vw, 7rem); }
   }
   @media (max-width: 999px) {
-    .hero__photo { height: clamp(440px, 136vw, 560px); --mask: linear-gradient(180deg, #000 0%, #000 80%, transparent 99%), linear-gradient(90deg, transparent 0%, #000 21%); }
+    .hero__photo { height: clamp(440px, 136vw, 560px); --mask: linear-gradient(180deg, #000 0%, #000 100%), linear-gradient(90deg, transparent 0%, #000 21%); }
     .hero__photo :global(.poster__img) { object-position: 100% 10% !important; transform: scale(1.08); transform-origin: 100% 0; }
     .hero__photo :global(.poster:hover .poster__img) { transform: scale(1.08); }
-    .hero__photo :global(.poster__play) { bottom: 3.2rem !important; left: 1rem !important; right: auto !important; }
-    .hero__grid { margin-top: -1.4rem; padding-bottom: 3.5rem; }
+    .hero__photo :global(.poster__play) { bottom: 1rem !important; left: 1rem !important; right: auto !important; }
+    .hero__grid { margin-top: 1.6rem; padding-bottom: 3.5rem; }
     :global(.hero__contours) { left: -40%; top: 30%; width: 180%; height: 80%; }
   }
   @media (min-width: 640px) and (max-width: 999px) {
     .hero__photo { height: 620px; width: 82%; margin-left: auto; }
-    .hero__grid { margin-top: -8rem; }
+    .hero__grid { margin-top: 1.6rem; }
   }
 
   /* ---------- OTHMANE (his room) ---------- */
@@ -355,7 +355,7 @@ const P = posters;
   .methode__tablet { display: grid; gap: 2.5rem; margin-top: clamp(3.5rem, 6vw, 6rem); align-items: center; }
   .methode__poster { max-width: 340px; width: 100%; }
   .grid3 { display: grid; gap: 1rem; max-width: 30rem; }
-  .grid3__title { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.7rem); line-height: 1; color: var(--red); transform: rotate(-1.5deg); transform-origin: left; }
+  .grid3__title { text-wrap: balance; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.7rem); line-height: 1; color: var(--red); transform: rotate(-1.5deg); transform-origin: left; }
   .grid3__ar { font-size: 1.5rem; font-weight: 600; text-align: right; }
   .grid3__list { display: grid; gap: .1rem; border-top: 1px solid var(--ink); }
   .grid3__list li { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--paper-line); font-family: var(--display); font-weight: 600; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .02em; }
@@ -409,7 +409,6 @@ const P = posters;
     .vcard--4 { grid-column: 5 / span 2; grid-row: 1 / span 2; }
     .vcard--2 { grid-column: span 2; }
     .vcard--3 { grid-column: span 2; }
-    .vcard--vertical :global(.poster) { max-height: 640px; }
   }
   @media (max-width: 759px) { .vcard--vertical { max-width: 300px; } }
   .ig { margin-top: 4.5rem; }
@@ -423,9 +422,9 @@ const P = posters;
   .ig__btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: space-between; gap: 1rem; width: 100%; height: 100%; min-height: 210px; padding: 1.3rem; border: 1px solid rgba(238,240,234,.18); background: linear-gradient(160deg, rgba(18,77,40,.45), rgba(7,19,12,.2)); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
   .ig__btn:hover { border-color: var(--signal); background: linear-gradient(160deg, rgba(18,77,40,.7), rgba(7,19,12,.3)); }
   .ig__btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-  .ig__cap { font-family: var(--ar); font-size: 1.25rem; line-height: 1.45; font-weight: 500; unicode-bidi: plaintext; }
-  .ig__label { font-size: .85rem; color: var(--on-night-soft); }
-  .ig__go { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; color: var(--signal); }
+  .ig__cap { font-family: var(--ar); font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); line-height: 1.35; font-weight: 600; text-align: left; color: var(--on-night); }
+  .ig__label { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--on-night-soft); }
+  .ig__go { font-size: 1.6rem; line-height: 1; color: var(--red-on-dark); }
   .ig__note { font-size: .74rem; color: var(--on-night-soft); margin-top: .8rem; }
   .videos__more { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 3rem; }
 
