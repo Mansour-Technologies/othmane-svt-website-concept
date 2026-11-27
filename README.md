@@ -42,7 +42,7 @@ Instagram posts are shown through Instagram's official embed, loaded only after 
 | Hero portrait | `Qxp4_OUUDZE` maxresdefault (La description) | Original studio portrait of this thumbnail, without graphics |
 | Document 2 — Othmane | `TtuS4z9Nytw` maxresdefault (Short, welcome) | HD photo in his green-lit studio, or the desk/corkboard scene of his ATP & muscle reel |
 | Document 3 — méthode | `oVz4Hb3cI08` maxresdefault (Short, tablet grid) | Clean close-up of his tablet and stylus on one of his worksheets |
-| Document 5 — vidéos | `6__LSS-zibw`, `xdp2bG0PQXQ`, `gH9ezIIECQ0`, `5QEyE7jB7Dc` | Keep (official thumbnails) or his choice of lessons |
+| Document 5 — vidéos | `6__LSS-zibw`, `xdp2bG0PQXQ`, `gH9ezIIECQ0`, `-P6qG_NFXUw` | Keep (official thumbnails) or his choice of lessons. Covers whose worksheet header prints his phone number were avoided or cropped (Document 3 is cropped below the header). |
 | Document 6 — offre | `_NAKbd-tb4M` maxresdefault (Short « Offre Othmane SVT ») | His current offer visual |
 | Instagram | embeds of `DgJDMlkMsEC`, `DeNIZOHMNTv`, `DfIST4VDFmm` (on click) | His choice of posts |
 | Signature | « Othmane_SVT » set in Nanum Pen Script | His own handwritten « Othmane_SVT » logo as SVG |

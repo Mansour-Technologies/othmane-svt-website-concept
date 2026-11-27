@@ -98,10 +98,10 @@ const P = posters;
       <p class="steps__note">Formulations des étapes : résumé de ce concept, d’après ses vidéos.</p>
 
       <div class="methode__tablet">
-        <div class="methode__poster" data-reveal>
+        <div class="methode__poster" data-reveal style="--z:1.38">
           <Poster id={P.tablet.id} title={P.tablet.title} img={P.tablet.img} position="50% 40%" class="poster--vertical"
             play="La façon la plus simple de comprendre un cours" meta="Short" fallbackTitle="أسهل طريقة تفهم بها الدرس"
-            playPos="left:.8rem;bottom:.9rem" creditPos="left:.8rem;top:.7rem" />
+            playPos="left:.8rem;bottom:.9rem" creditBelow />
         </div>
         <div class="grid3" data-reveal>
           <p class="hand grid3__title">Sa grille : tu sais où tu en es.</p>
@@ -268,8 +268,8 @@ const P = posters;
   :global(.poster--vertical) { aspect-ratio: 9 / 16; }
   :global(.poster--wide) { aspect-ratio: 16 / 9; }
   /* vertical Shorts: YouTube pads them into a 16:9 frame → crop to the central 9:16 column */
-  :global(.poster--vertical .poster__img) { width: 316%; left: 50%; transform: translateX(-50%); max-width: none; }
-  :global(.poster--vertical:hover .poster__img) { transform: translateX(-50%) scale(1.02); }
+  :global(.poster--vertical .poster__img) { width: 316%; left: 50%; transform: translateX(-50%) scale(var(--z, 1)); transform-origin: 51.5% 100%; max-width: none; }
+  :global(.poster--vertical:hover .poster__img) { transform: translateX(-50%) scale(calc(var(--z, 1) * 1.02)); }
 
   /* ---------- HERO ---------- */
   .hero { --H: clamp(620px, calc(100svh - 96px), 900px); position: relative; overflow: hidden; background: var(--paper); }
@@ -353,7 +353,8 @@ const P = posters;
     .steps__n { grid-row: auto; }
   }
   .methode__tablet { display: grid; gap: 2.5rem; margin-top: clamp(3.5rem, 6vw, 6rem); align-items: center; }
-  .methode__poster { max-width: 340px; width: 100%; }
+  .methode__poster { max-width: 340px; width: 100%; display: grid; gap: .6rem; }
+  .methode__poster :global(.poster__credit-below) { color: var(--ink-soft); margin: 0; }
   .grid3 { display: grid; gap: 1rem; max-width: 30rem; }
   .grid3__title { text-wrap: balance; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.7rem); line-height: 1; color: var(--red); transform: rotate(-1.5deg); transform-origin: left; }
   .grid3__ar { font-size: 1.5rem; font-weight: 600; text-align: right; }

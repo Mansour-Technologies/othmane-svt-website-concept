@@ -8,7 +8,7 @@ const b = await chromium.launch(exe ? { executablePath: exe } : {});
 async function page(w, h, mobile) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: mobile ? 2 : 1, isMobile: !!mobile, hasTouch: !!mobile });
   const p = await ctx.newPage();
-  await p.goto(base, { waitUntil: 'networkidle' });
+  await p.goto(base, { waitUntil: 'networkidle', timeout: 90000 });
   await p.evaluate(() => document.fonts.ready);
   return p;
 }

@@ -4,7 +4,7 @@ const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920];
 const NOTICE = 'Concept de site internet proposé par Mansour Technologies — Démonstration non officielle.';
 const SECTIONS = ['othmane', 'methode', 'programme', 'videos', 'inscription', 'contact'];
 const VERIFIED_HOSTS = ['www.instagram.com', 'ig.me', 'www.youtube.com', 'www.tiktok.com', 'mansourtechnologies.com', 'wa.me'];
-const POSTERS = ['Qxp4_OUUDZE', 'TtuS4z9Nytw', 'oVz4Hb3cI08', '6__LSS-zibw', 'xdp2bG0PQXQ', 'gH9ezIIECQ0', '5QEyE7jB7Dc', '_NAKbd-tb4M'];
+const POSTERS = ['Qxp4_OUUDZE', 'TtuS4z9Nytw', 'oVz4Hb3cI08', '6__LSS-zibw', 'xdp2bG0PQXQ', 'gH9ezIIECQ0', '-P6qG_NFXUw', '_NAKbd-tb4M'];
 const PROD = 'https://mansour-technologies.github.io/othmane-svt-website-concept/';
 
 function watch(page: Page) {

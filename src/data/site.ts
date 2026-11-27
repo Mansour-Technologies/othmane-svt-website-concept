@@ -123,12 +123,12 @@ export const videos = [
     img: yt('gH9ezIIECQ0'),
   },
   {
-    id: '5QEyE7jB7Dc',
-    title: 'درس ATP كامل',
-    short: 'Le cours ATP en entier',
-    ar: 'درس ATP كامل',
-    meta: 'Short · sept. 2026',
-    img: yt('5QEyE7jB7Dc'),
+    id: '-P6qG_NFXUw',
+    title: 'درس la pollution كامل',
+    short: 'La pollution — le cours en entier',
+    ar: '',
+    meta: 'Short · févr. 2026',
+    img: yt('-P6qG_NFXUw'),
     vertical: true,
   },
 ];
